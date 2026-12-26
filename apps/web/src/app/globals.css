@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/MonaSans/fonnts.com-Mona-Sans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/MonaSans/fonnts.com-Mona-Sans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/MonaSans/fonnts.com-Mona-Sans-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+
+/*
+ * The colours come from the post: deep sealing-wax red around everything, white paper for the
+ * mail itself, and the red, white and blue edge of an airmail envelope on whatever is being written.
+ */
+@theme {
+  --font-sans: "Mona Sans", system-ui, sans-serif;
+  --color-ground: #5c0a1f;
+  --color-panel: #701429;
+  --color-raised: #82192f;
+  --color-ink: #fff3ec;
+  --color-soft: #f3cfc8;
+  --color-mute: #ecb3b0;
+  --color-glow: #ffb99c;
+  --color-seal: #e5383b;
+  --color-cyan: #a9d2ff;
+  --color-amber: #ffd98a;
+  --color-rose: #ffb3a8;
+  --color-mint: #b6e6bd;
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --animate-rise: rise 0.6s var(--ease-spring) both;
+  --animate-reveal: reveal 0.9s ease-out both;
+  --animate-blink: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes reveal {
+  from {
+    mask-position: 100% 0;
+    -webkit-mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0 0;
+    -webkit-mask-position: 0 0;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.paper {
+  --color-ground: #ffffff;
+  --color-panel: #fbf4f2;
+  --color-raised: #f6e8e4;
+  --color-ink: #330b14;
+  --color-soft: #5f3a41;
+  --color-mute: #7d5b61;
+  --color-glow: #b3193a;
+  --color-seal: #d42a35;
+  --color-cyan: #1f5bb8;
+  --color-amber: #92540a;
+  --color-rose: #bf1f1f;
+  --color-mint: #1c7547;
+  color-scheme: light;
+  background: var(--color-ground);
+  color: var(--color-ink);
+}
+
+/* The edge of an airmail envelope. */
+.airmail::before {
+  content: "";
+  display: block;
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #d42a35 0 14px,
+    #ffffff 14px 24px,
+    #2b62c4 24px 38px,
+    #ffffff 38px 48px
+  );
+}
+
+/* A seal of red wax, with an edge that is never quite round. */
+.wax {
+  border-radius: 47% 53% 51% 49% / 52% 47% 53% 48%;
+  background: radial-gradient(circle at 34% 28%, #ff8d78, #d42a35 48%, #96112a);
+  box-shadow:
+    inset 0 0 0 0.16em rgb(255 255 255 / 0.14),
+    0 2px 8px rgb(51 11 20 / 0.4);
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-ground);
+}
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+@layer base {
+  /* In a layer, so fields that show focus in another way can turn it off. */
+  :focus-visible {
+    outline: 2px solid var(--color-glow);
+    outline-offset: 3px;
+  }
+}
+
+/* A soft warm light behind the orb. */
+.lights {
+  background: radial-gradient(70rem 46rem at 50% 30%, #951a35, transparent 75%) var(--color-ground);
+}
+
+/* A reply that appears from left to right, like speech. */
+.spoken {
+  mask-image: linear-gradient(90deg, #000 50%, transparent 65%);
+  mask-size: 300% 100%;
+  -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 65%);
+  -webkit-mask-size: 300% 100%;
+}
+
+.scroll-soft {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ink) 28%, transparent) transparent;
+}
+
+/* An opened email: slides in from the right, or up from the bottom on a phone. */
+.sheet {
+  transform: translateY(100%);
+  transition: transform 0.45s var(--ease-spring);
+}
+.sheet::backdrop {
+  background: rgb(51 11 20 / 0.55);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.sheet[data-shown="true"] {
+  transform: none;
+}
+.sheet[data-shown="true"]::backdrop {
+  opacity: 1;
+}
+@media (min-width: 768px) {
+  .sheet {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
