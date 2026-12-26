@@ -187,12 +187,6 @@ Use Postgres (`DATABASE_URL`), run `python -m cyra.db.migrate` before each start
 
 ---
 
-## 🙏 Credits
-
-Cyra is built on [Project_Cyra](https://github.com/DhruvBarthwal/Project_Cyra) by Dhruv Barthwal, used with permission.
-
----
-
 ## ⚠️ Usage Disclaimer
 
 CYRA is an AI-powered productivity assistant.  
