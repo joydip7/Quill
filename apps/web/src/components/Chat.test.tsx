@@ -32,11 +32,11 @@ async function openChat() {
       </ConversationProvider>
     </SessionProvider>
   )
-  await screen.findByLabelText("Message Cyra")
+  await screen.findByLabelText("Message Quill")
 }
 
 function ask(text: string) {
-  fireEvent.change(screen.getByLabelText("Message Cyra"), { target: { value: text } })
+  fireEvent.change(screen.getByLabelText("Message Quill"), { target: { value: text } })
   fireEvent.click(screen.getByLabelText("Ask"))
 }
 
@@ -60,7 +60,7 @@ test("a failed request is shown and typing still works after it", async () => {
   serve({ "/status": status })
   await openChat()
   ask("read my mail")
-  expect(await screen.findByText(/can't reach Cyra's server/)).toBeTruthy()
+  expect(await screen.findByText(/can't reach Quill's server/)).toBeTruthy()
   serve({ "/chat": { response: "Back again.", draft: null, email: null } })
   ask("hello")
   expect(await screen.findByText("Back again.")).toBeTruthy()
@@ -189,7 +189,7 @@ test("what was typed stays when saving fails", async () => {
   fireEvent.click(await screen.findByText("Edit"))
   fireEvent.change(screen.getByLabelText("Your email"), { target: { value: "My words" } })
   fireEvent.click(screen.getByText("Save"))
-  expect(await screen.findByText(/can't reach Cyra's server/)).toBeTruthy()
+  expect(await screen.findByText(/can't reach Quill's server/)).toBeTruthy()
   expect(screen.getByDisplayValue("My words")).toBeTruthy()
 })
 

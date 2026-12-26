@@ -1,12 +1,12 @@
-# Requirements Document: CYRA - AI Career & Autonomous Inbox Agent
+# Requirements Document: Quill - AI Career & Autonomous Inbox Agent
 
 ## Introduction
 
-CYRA is a voice-first AI-powered email agent that transforms traditional inbox management into an intelligent, autonomous decision system. The system helps students and professionals prioritize important emails, extract structured career insights from job opportunities, automate repetitive inbox actions, and optimize cold outreach communication. CYRA addresses the cognitive overload caused by high email volume by providing intelligent classification, autonomous actions, and career-focused intelligence extraction.
+Quill is a voice-first AI-powered email agent that transforms traditional inbox management into an intelligent, autonomous decision system. The system helps students and professionals prioritize important emails, extract structured career insights from job opportunities, automate repetitive inbox actions, and optimize cold outreach communication. Quill addresses the cognitive overload caused by high email volume by providing intelligent classification, autonomous actions, and career-focused intelligence extraction.
 
 ## Glossary
 
-- **CYRA**: The AI Career & Autonomous Inbox Agent system
+- **Quill**: The AI Career & Autonomous Inbox Agent system
 - **Email_Classifier**: Component that categorizes emails into predefined categories
 - **Career_Intelligence_Engine**: Component that detects and extracts structured data from job/internship emails
 - **Autonomous_Agent**: Component that performs automated inbox actions based on classification
@@ -34,7 +34,7 @@ CYRA is a voice-first AI-powered email agent that transforms traditional inbox m
 
 1. WHEN an email is received, THE Email_Classifier SHALL categorize it into exactly one of: Urgent, Job/Internship, Promotional, Meeting, or General
 2. WHEN classification is complete, THE Email_Classifier SHALL provide a confidence score between 0 and 1 for the assigned category
-3. WHEN multiple emails are classified, THE CYRA SHALL provide summary counts for each category
+3. WHEN multiple emails are classified, THE Quill SHALL provide summary counts for each category
 4. WHEN an email contains multiple signals, THE Email_Classifier SHALL prioritize Urgent over Job/Internship, Job/Internship over Meeting, Meeting over Promotional, and Promotional over General
 5. THE Email_Classifier SHALL process and classify an email within 3 seconds of request
 
@@ -70,12 +70,12 @@ CYRA is a voice-first AI-powered email agent that transforms traditional inbox m
 
 #### Acceptance Criteria
 
-1. WHEN a destructive action is requested, THE CYRA SHALL require explicit user confirmation before execution
-2. WHEN Autonomous Decision Mode is active, THE CYRA SHALL provide a toggle to disable it at any time
-3. WHEN email content is processed, THE CYRA SHALL process data in memory without permanent storage unless user explicitly consents
-4. WHEN accessing Gmail, THE CYRA SHALL request only the minimum required OAuth scopes
-5. THE CYRA SHALL maintain a separation between AI reasoning layer and Gmail API execution layer
-6. WHEN any automated action occurs, THE CYRA SHALL make the action visible in the user interface with clear indication
+1. WHEN a destructive action is requested, THE Quill SHALL require explicit user confirmation before execution
+2. WHEN Autonomous Decision Mode is active, THE Quill SHALL provide a toggle to disable it at any time
+3. WHEN email content is processed, THE Quill SHALL process data in memory without permanent storage unless user explicitly consents
+4. WHEN accessing Gmail, THE Quill SHALL request only the minimum required OAuth scopes
+5. THE Quill SHALL maintain a separation between AI reasoning layer and Gmail API execution layer
+6. WHEN any automated action occurs, THE Quill SHALL make the action visible in the user interface with clear indication
 
 ### Requirement 5: Cold Email Optimization
 
@@ -99,18 +99,18 @@ CYRA is a voice-first AI-powered email agent that transforms traditional inbox m
 1. WHEN a user starts a session, THE Session_Manager SHALL initialize conversation context storage
 2. WHEN a user issues a command referencing previous context, THE Session_Manager SHALL retrieve relevant prior interactions
 3. WHEN a user says "Reply to this email", THE Session_Manager SHALL identify the most recently discussed email
-4. WHEN structured output is needed, THE CYRA SHALL return responses in valid JSON format
+4. WHEN structured output is needed, THE Quill SHALL return responses in valid JSON format
 5. WHEN a session exceeds 30 minutes of inactivity, THE Session_Manager SHALL clear conversation context
 6. THE Session_Manager SHALL maintain context for up to 10 conversation turns
 
 ### Requirement 7: Voice Interface
 
-**User Story:** As a user, I want to interact with CYRA using voice commands, so that I can manage my inbox hands-free.
+**User Story:** As a user, I want to interact with Quill using voice commands, so that I can manage my inbox hands-free.
 
 #### Acceptance Criteria
 
 1. WHEN a user activates voice input, THE Voice_Interface SHALL convert speech to text using Web Speech API
-2. WHEN CYRA responds, THE Voice_Interface SHALL convert text responses to speech
+2. WHEN Quill responds, THE Voice_Interface SHALL convert text responses to speech
 3. WHEN voice recognition fails, THE Voice_Interface SHALL fall back to text input mode
 4. WHEN voice synthesis fails, THE Voice_Interface SHALL display text response instead
 5. THE Voice_Interface SHALL support common voice commands: "Read urgent emails", "Show job emails", "Archive promotions"
@@ -118,7 +118,7 @@ CYRA is a voice-first AI-powered email agent that transforms traditional inbox m
 
 ### Requirement 8: Productivity Analytics
 
-**User Story:** As a user, I want to see metrics on my inbox management, so that I can understand the value CYRA provides.
+**User Story:** As a user, I want to see metrics on my inbox management, so that I can understand the value Quill provides.
 
 #### Acceptance Criteria
 
@@ -135,12 +135,12 @@ CYRA is a voice-first AI-powered email agent that transforms traditional inbox m
 
 #### Acceptance Criteria
 
-1. WHEN a user first accesses CYRA, THE CYRA SHALL initiate Google OAuth 2.0 authentication flow
-2. WHEN requesting Gmail access, THE CYRA SHALL request only these scopes: gmail.readonly, gmail.modify, gmail.labels
-3. WHEN authentication fails, THE CYRA SHALL display a clear error message and retry option
-4. WHEN a user revokes access, THE CYRA SHALL clear all stored tokens and session data
-5. THE CYRA SHALL refresh OAuth tokens automatically before expiration
-6. THE CYRA SHALL NOT store user passwords or credentials locally
+1. WHEN a user first accesses Quill, THE Quill SHALL initiate Google OAuth 2.0 authentication flow
+2. WHEN requesting Gmail access, THE Quill SHALL request only these scopes: gmail.readonly, gmail.modify, gmail.labels
+3. WHEN authentication fails, THE Quill SHALL display a clear error message and retry option
+4. WHEN a user revokes access, THE Quill SHALL clear all stored tokens and session data
+5. THE Quill SHALL refresh OAuth tokens automatically before expiration
+6. THE Quill SHALL NOT store user passwords or credentials locally
 
 ### Requirement 10: System Architecture and Integration
 
@@ -152,7 +152,7 @@ CYRA is a voice-first AI-powered email agent that transforms traditional inbox m
 2. WHEN AI processing is needed, THE Backend SHALL call Google Gemini API for classification and extraction
 3. WHEN email operations are needed, THE Backend SHALL use Gmail_API_Client to interact with Gmail
 4. WHEN agent orchestration is needed, THE Backend SHALL use LangGraph for state management and routing
-5. THE CYRA SHALL store user preferences and analytics in PostgreSQL or SQLite database
+5. THE Quill SHALL store user preferences and analytics in PostgreSQL or SQLite database
 6. THE Frontend SHALL be responsive and mobile-first using React.js with Tailwind CSS
 
 ### Requirement 11: Error Handling and Resilience
@@ -161,12 +161,12 @@ CYRA is a voice-first AI-powered email agent that transforms traditional inbox m
 
 #### Acceptance Criteria
 
-1. WHEN Gmail API rate limits are exceeded, THE CYRA SHALL queue requests and retry with exponential backoff
-2. WHEN Gemini API is unavailable, THE CYRA SHALL display an error message and fall back to basic classification rules
-3. WHEN network connectivity is lost, THE CYRA SHALL cache user commands and sync when connection is restored
-4. WHEN an email cannot be classified, THE CYRA SHALL default to General category and log the failure
-5. WHEN database operations fail, THE CYRA SHALL retry up to 3 times before displaying an error
-6. THE CYRA SHALL log all errors with timestamp, error type, and context for debugging
+1. WHEN Gmail API rate limits are exceeded, THE Quill SHALL queue requests and retry with exponential backoff
+2. WHEN Gemini API is unavailable, THE Quill SHALL display an error message and fall back to basic classification rules
+3. WHEN network connectivity is lost, THE Quill SHALL cache user commands and sync when connection is restored
+4. WHEN an email cannot be classified, THE Quill SHALL default to General category and log the failure
+5. WHEN database operations fail, THE Quill SHALL retry up to 3 times before displaying an error
+6. THE Quill SHALL log all errors with timestamp, error type, and context for debugging
 
 ### Requirement 12: Performance and Scalability
 
@@ -174,9 +174,9 @@ CYRA is a voice-first AI-powered email agent that transforms traditional inbox m
 
 #### Acceptance Criteria
 
-1. WHEN processing a batch of emails, THE CYRA SHALL classify up to 50 emails in parallel
-2. WHEN displaying the dashboard, THE CYRA SHALL load the interface within 2 seconds
+1. WHEN processing a batch of emails, THE Quill SHALL classify up to 50 emails in parallel
+2. WHEN displaying the dashboard, THE Quill SHALL load the interface within 2 seconds
 3. WHEN extracting career intelligence, THE Career_Intelligence_Engine SHALL process one email within 5 seconds
-4. THE CYRA SHALL support inboxes with up to 10,000 emails without performance degradation
+4. THE Quill SHALL support inboxes with up to 10,000 emails without performance degradation
 5. WHEN voice commands are issued, THE Voice_Interface SHALL respond within 1 second of speech recognition completion
-6. THE CYRA SHALL cache classification results for 24 hours to avoid redundant API calls
+6. THE Quill SHALL cache classification results for 24 hours to avoid redundant API calls

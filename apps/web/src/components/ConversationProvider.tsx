@@ -15,7 +15,7 @@ import type { VoiceSession, VoiceState } from "@/lib/voiceSession"
 import type { ChatMessage, Clearing, Draft } from "@/types/chat"
 import type { Email } from "@/types/mail"
 
-const GREETING = "Hi, I am Cyra. How can I help you?"
+const GREETING = "Hi, I am Quill. How can I help you?"
 
 type Conversation = {
   messages: ChatMessage[]
@@ -27,7 +27,7 @@ type Conversation = {
   say: (text: string) => void
   clearInbox: () => void
   decide: (decision: "send" | "cancel") => void
-  /** While a draft is changed by hand, Cyra doesn't listen. */
+  /** While a draft is changed by hand, Quill doesn't listen. */
   editing: (on: boolean) => void
   saveDraft: (fields: DraftFields) => Promise<boolean>
   replaceEmail: (email: Email) => void
@@ -113,7 +113,7 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
         else speaker.pause()
       },
       say: (text) => void speaker.submit(text),
-      /** Hands-free from the first word: Cyra speaks, then listens. */
+      /** Hands-free from the first word: Quill speaks, then listens. */
       clearInbox: () => {
         const off = voice.phase === "off" || voice.phase === "paused"
         void (off ? speaker.startWith("Clear my inbox") : speaker.submit("Clear my inbox"))

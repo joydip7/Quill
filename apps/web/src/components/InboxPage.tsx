@@ -139,7 +139,7 @@ const Inbox = () => {
             {words
               ? "No email matches that."
               : data.waiting > 0
-                ? "Cyra is reading your mail."
+                ? "Quill is reading your mail."
                 : "Nothing here."}
           </Empty>
         ) : (

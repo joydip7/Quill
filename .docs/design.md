@@ -1,8 +1,8 @@
-# Design Document: CYRA - AI Career & Autonomous Inbox Agent
+# Design Document: Quill - AI Career & Autonomous Inbox Agent
 
 ## Overview
 
-CYRA is a voice-first AI-powered email management system that combines intelligent classification, autonomous decision-making, and career intelligence extraction. The system follows a layered architecture with clear separation between presentation (React frontend), business logic (FastAPI backend), AI reasoning (Google Gemini + LangGraph), and external services (Gmail API).
+Quill is a voice-first AI-powered email management system that combines intelligent classification, autonomous decision-making, and career intelligence extraction. The system follows a layered architecture with clear separation between presentation (React frontend), business logic (FastAPI backend), AI reasoning (Google Gemini + LangGraph), and external services (Gmail API).
 
 The design emphasizes user safety through explicit confirmation for destructive actions, maintains privacy through in-memory processing, and provides transparency through comprehensive action logging. The system uses LangGraph for agent orchestration, enabling complex multi-step workflows while maintaining state consistency.
 
@@ -1069,7 +1069,7 @@ class ErrorLogger:
 
 ### Dual Testing Approach
 
-CYRA requires both unit testing and property-based testing for comprehensive coverage:
+Quill requires both unit testing and property-based testing for comprehensive coverage:
 
 **Unit Tests** focus on:
 - Specific examples of email classification (e.g., a known urgent email)
@@ -1091,14 +1091,14 @@ CYRA requires both unit testing and property-based testing for comprehensive cov
 **Test Configuration:**
 - Minimum 100 iterations per property test
 - Each test must reference its design document property
-- Tag format: `# Feature: cyra-ai-inbox-agent, Property {number}: {property_text}`
+- Tag format: `# Feature: quill-ai-inbox-agent, Property {number}: {property_text}`
 
 **Example Property Test:**
 ```python
 from hypothesis import given, strategies as st
 import pytest
 
-# Feature: cyra-ai-inbox-agent, Property 1: Email Classification Completeness
+# Feature: quill-ai-inbox-agent, Property 1: Email Classification Completeness
 @given(email=st.builds(Email, 
                        subject=st.text(min_size=1, max_size=200),
                        body=st.text(min_size=1, max_size=5000)))

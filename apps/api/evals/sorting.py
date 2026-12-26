@@ -1,4 +1,4 @@
-"""Measures how well Cyra sorts, on made-up emails labelled by hand.
+"""Measures how well Quill sorts, on made-up emails labelled by hand.
 
 .venv/bin/python -m evals.sorting          rules only, instant and free
 .venv/bin/python -m evals.sorting --ai     with AI, slowly enough for the free limits
@@ -10,10 +10,10 @@ import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from cyra.ai.llm import AI, AIUnavailable
-from cyra.ai.reader import read_with_ai, read_with_rules
-from cyra.config import get_settings
-from cyra.mailbox.base import Email
+from quill.ai.llm import AI, AIUnavailable
+from quill.ai.reader import read_with_ai, read_with_rules
+from quill.config import get_settings
+from quill.mailbox.base import Email
 
 ZONE = ZoneInfo("Asia/Kolkata")
 RECEIVED = datetime(2026, 12, 23, 10, 0, tzinfo=ZONE)  # a Wednesday

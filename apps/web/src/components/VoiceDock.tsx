@@ -9,7 +9,7 @@ import Orb from "./Orb"
 import { ACTION, PHASE_TEXT } from "./OrbButton"
 import { ICON, SPRING } from "./ui"
 
-/** Cyra on every other page: a small orb you can talk to without leaving. */
+/** Quill on every other page: a small orb you can talk to without leaving. */
 const VoiceDock = () => {
   const { voice, messages, draft, talk } = useConversation()
   const router = useRouter()
@@ -54,7 +54,7 @@ const VoiceDock = () => {
             >
               <Orb phase={voice.phase} stream={voice.stream} className="-m-2.5 size-17 shrink-0" />
               <span className="min-w-0">
-                <span className="block font-semibold">{on ? ACTION[voice.phase] : "Talk to Cyra"}</span>
+                <span className="block font-semibold">{on ? ACTION[voice.phase] : "Talk to Quill"}</span>
                 {line && (
                   <span
                     role="status"

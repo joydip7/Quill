@@ -18,7 +18,7 @@ type ComposerProps = {
   onSent?: () => void
 }
 
-/** Writes an email or a reply. Cyra can turn a few words into the text; only you can send it. */
+/** Writes an email or a reply. Quill can turn a few words into the text; only you can send it. */
 const Composer = ({ answers, onClose, onSent }: ComposerProps) => {
   const notice = useNotice()
   const [id, setId] = useState(newId) // the server sends each id once
@@ -88,8 +88,8 @@ const Composer = ({ answers, onClose, onSent }: ComposerProps) => {
           <input
             value={words}
             onChange={(event) => setWords(event.target.value)}
-            aria-label="Tell Cyra what to say"
-            placeholder="Tell Cyra what to say"
+            aria-label="Tell Quill what to say"
+            placeholder="Tell Quill what to say"
             maxLength={2000}
             className={FIELD}
           />
@@ -138,7 +138,7 @@ const Composer = ({ answers, onClose, onSent }: ComposerProps) => {
             required
             value={body}
             onChange={(event) => setBody(event.target.value)}
-            placeholder={busy === "writing" ? "Cyra is writing..." : "Or write it yourself"}
+            placeholder={busy === "writing" ? "Quill is writing..." : "Or write it yourself"}
             className="scroll-soft field-sizing-content max-h-80 min-h-36 w-full resize-none bg-transparent py-4 text-base leading-relaxed outline-none placeholder:text-mute"
           />
           {error && (

@@ -6,10 +6,10 @@ from types import SimpleNamespace
 import pytest
 from langchain_core.messages import AIMessage, HumanMessage
 
-from cyra.agent.basic import call_tool
-from cyra.ai.llm import AI, AIBusy, AIUnavailable, Model
-from cyra.ai.writer import write_draft
-from cyra.config import Settings
+from quill.agent.basic import call_tool
+from quill.ai.llm import AI, AIBusy, AIUnavailable, Model
+from quill.ai.writer import write_draft
+from quill.config import Settings
 
 
 class Scripted:
@@ -144,7 +144,7 @@ def cloudflare(monkeypatch):
     server = HTTPServer(("127.0.0.1", 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     address = f"http://127.0.0.1:{server.server_port}/accounts/{{account}}/ai/v1"
-    monkeypatch.setattr("cyra.ai.llm.CLOUDFLARE", address)
+    monkeypatch.setattr("quill.ai.llm.CLOUDFLARE", address)
     settings = {"cloudflare_account_id": "abc", "cloudflare_api_token": "token"}
     seen["ai"] = AI(Settings(_env_file=None, groq_api_key="", **settings))
     yield seen

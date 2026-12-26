@@ -1,6 +1,6 @@
 import pytest
 
-from cyra.agent.understanding import parse_address, parse_decision
+from quill.agent.understanding import parse_address, parse_decision
 
 
 @pytest.mark.parametrize(

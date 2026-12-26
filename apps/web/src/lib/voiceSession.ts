@@ -54,7 +54,7 @@ export class VoiceSession {
     await this.listen()
   }
 
-  /** Starts by answering this, so Cyra speaks first. Without a microphone it is still answered. */
+  /** Starts by answering this, so Quill speaks first. Without a microphone it is still answered. */
   async startWith(text: string) {
     const turn = this.nextTurn()
     this.releaseMic()
@@ -64,7 +64,7 @@ export class VoiceSession {
     else await this.answer(text)
   }
 
-  /** Stops Cyra mid-sentence and listens. */
+  /** Stops Quill mid-sentence and listens. */
   async interrupt() {
     if (this.state.phase === "speaking") await this.listen()
   }
@@ -92,7 +92,7 @@ export class VoiceSession {
 
   private async openMic(turn: number): Promise<boolean> {
     if (!canRecord()) {
-      this.fail("This browser can't record for Cyra. Try Chrome, or type instead.")
+      this.fail("This browser can't record for Quill. Try Chrome, or type instead.")
       return false
     }
     let stream: MediaStream

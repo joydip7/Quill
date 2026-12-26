@@ -3,7 +3,7 @@ import type { Clearing, Draft } from "@/types/chat"
 import type { Card, Reminder, Stage } from "@/types/jobs"
 import type { Category, Email, EmailText, Inbox, Outgoing, Today } from "@/types/mail"
 
-/** An error whose message can be shown to the person using Cyra. */
+/** An error whose message can be shown to the person using Quill. */
 export class ApiError extends Error {}
 
 export function errorText(error: unknown): string {
@@ -27,13 +27,13 @@ async function request<T>(method: Method, path: string, body?: unknown): Promise
       signal: AbortSignal.timeout(90_000),
     })
   } catch {
-    throw new ApiError("I can't reach Cyra's server. Check that it is running, then try again.")
+    throw new ApiError("I can't reach Quill's server. Check that it is running, then try again.")
   }
   if (res.ok) return res.json()
   if (res.status === 401) goTo("/?problem=expired")
   const detail = await res.json().then((data) => data.detail, () => null)
   throw new ApiError(
-    typeof detail === "string" ? detail : "Cyra's server had a problem. Please try again."
+    typeof detail === "string" ? detail : "Quill's server had a problem. Please try again."
   )
 }
 

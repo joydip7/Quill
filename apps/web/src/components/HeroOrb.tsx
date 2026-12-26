@@ -25,7 +25,7 @@ const EXAMPLES = [
   },
 ]
 
-/** The orb on the front page. Press a question and hear Cyra answer it. */
+/** The orb on the front page. Press a question and hear Quill answer it. */
 const HeroOrb = () => {
   const [phase, setPhase] = useState<VoicePhase>("off")
   const [example, setExample] = useState<(typeof EXAMPLES)[number] | null>(null)
@@ -70,7 +70,7 @@ const HeroOrb = () => {
             transition={{ duration: 0.25 }}
             className="text-center text-xl font-semibold text-balance md:text-2xl"
           >
-            {phase === "thinking" ? "..." : (example?.answer ?? "Ask Cyra something. Sound on.")}
+            {phase === "thinking" ? "..." : (example?.answer ?? "Ask Quill something. Sound on.")}
           </motion.p>
         </AnimatePresence>
       </div>

@@ -23,7 +23,7 @@ const PAGES = [
 const Nav = ({ path }: { path: string }) => (
   <header className="z-10 flex shrink-0 items-center justify-between px-2 pb-[env(safe-area-inset-bottom)] md:px-8 md:py-3.5">
     <Link href="/talk" className="hidden text-2xl font-extrabold tracking-tight md:block">
-      Cyra
+      Quill
     </Link>
     <nav aria-label="Pages" className="flex w-full justify-around md:w-auto md:gap-1">
       {PAGES.map(({ href, label, Icon }) => (

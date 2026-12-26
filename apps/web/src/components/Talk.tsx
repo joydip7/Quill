@@ -21,7 +21,7 @@ import type { ChatMessage } from "@/types/chat"
 
 const IDEAS = ["What needs me today?", "Read my mail", "When is my interview?", "How are my applications?"]
 
-/** What Cyra hears, as it is said. */
+/** What Quill hears, as it is said. */
 const Caption = () => {
   const { phase, heard, error } = useConversation().voice
   return (
@@ -83,7 +83,7 @@ const TypeBar = () => {
       <input
         value={text}
         onChange={(event) => setText(event.target.value)}
-        aria-label="Message Cyra"
+        aria-label="Message Quill"
         placeholder={clearing?.left ? "Or type your answer" : "Or type here"}
         maxLength={4000}
         className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-mute"

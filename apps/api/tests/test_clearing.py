@@ -6,14 +6,14 @@ from zoneinfo import ZoneInfo
 import pytest
 from langchain_core.messages import AIMessage
 
-from cyra.agent.clearing import _command
-from cyra.agent.commands import simple_command
-from cyra.ai.writer import is_about_the_email
-from cyra.db.base import utcnow
-from cyra.db.models import Conversation
-from cyra.mailbox.base import Changes, MailboxError
-from cyra.mailbox.demo import DemoMailbox
-from cyra.services.inbox import Inbox, when_later
+from quill.agent.clearing import _command
+from quill.agent.commands import simple_command
+from quill.ai.writer import is_about_the_email
+from quill.db.base import utcnow
+from quill.db.models import Conversation
+from quill.mailbox.base import Changes, MailboxError
+from quill.mailbox.demo import DemoMailbox
+from quill.services.inbox import Inbox, when_later
 
 INDIA = ZoneInfo("Asia/Kolkata")
 MINUTE = timedelta(minutes=1)
@@ -279,7 +279,7 @@ def test_an_unexpected_reply_address_is_said_aloud(three, monkeypatch):
         ("yes", False),
     ],
 )
-def test_a_question_for_cyra_is_not_a_reply(said, about_it):
+def test_a_question_for_quill_is_not_a_reply(said, about_it):
     assert is_about_the_email(said) == about_it
 
 

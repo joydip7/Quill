@@ -6,10 +6,10 @@ from datetime import timedelta
 import pytest
 from sqlalchemy import select
 
-from cyra.agent.asking import NOT_FOUND, is_clear_question, keywords
-from cyra.ai.answers import SHOWN, excerpt
-from cyra.db.models import Conversation, SortedEmail
-from cyra.mailbox.demo import DemoMailbox
+from quill.agent.asking import NOT_FOUND, is_clear_question, keywords
+from quill.ai.answers import SHOWN, excerpt
+from quill.db.models import Conversation, SortedEmail
+from quill.mailbox.demo import DemoMailbox
 
 OLD = timedelta(days=400)
 

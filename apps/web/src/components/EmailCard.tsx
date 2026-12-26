@@ -7,7 +7,7 @@ import type { Email } from "@/types/mail"
 
 type EmailCardProps = { email: Email; place?: number; onChanged: (email: Email) => void }
 
-/** The email Cyra is talking about, inside the conversation. */
+/** The email Quill is talking about, inside the conversation. */
 const EmailCard = ({ email, place = 0, onChanged }: EmailCardProps) => {
   const [open, setOpen] = useState(false)
   return (

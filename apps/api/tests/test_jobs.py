@@ -4,14 +4,14 @@ from zoneinfo import ZoneInfo
 import pytest
 from conftest import Browser, Mail
 
-from cyra.agent.tools import Tools
-from cyra.ai.reader import read_with_rules
-from cyra.db.base import utcnow
-from cyra.db.models import DemoEmail, Job, User
-from cyra.mailbox.base import Email
-from cyra.mailbox.demo import add_demo_inbox
-from cyra.services.jobs import same_company, same_role
-from cyra.services.scam import MONEY, NO_INTERVIEW, OTHER_REPLY, PERSONAL_ADDRESS, scam_signs
+from quill.agent.tools import Tools
+from quill.ai.reader import read_with_rules
+from quill.db.base import utcnow
+from quill.db.models import DemoEmail, Job, User
+from quill.mailbox.base import Email
+from quill.mailbox.demo import add_demo_inbox
+from quill.services.jobs import same_company, same_role
+from quill.services.scam import MONEY, NO_INTERVIEW, OTHER_REPLY, PERSONAL_ADDRESS, scam_signs
 
 INDIA = ZoneInfo("Asia/Kolkata")
 HR = "Lumen Careers <jobs@lumen.example>"
@@ -332,14 +332,14 @@ def test_today_says_what_is_coming(post):
     assert "Applications for Quill close" in today["briefing"]
 
 
-def test_the_demo_shows_a_card_moving_by_itself(cyra):
-    mail = Mail(cyra)
+def test_the_demo_shows_a_card_moving_by_itself(quill):
+    mail = Mail(quill)
     with mail.db.begin() as s:
         add_demo_inbox(s, mail.user_id)
     mail.sync()
 
     def bright():
-        jobs = [card["job"] for card in cyra.get("/jobs")]
+        jobs = [card["job"] for card in quill.get("/jobs")]
         return next(job["stage"] for job in jobs if job["company"] == "BrightPath")
 
     assert bright() == "applied"

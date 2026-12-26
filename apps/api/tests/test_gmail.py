@@ -6,8 +6,8 @@ from types import SimpleNamespace
 import pytest
 from googleapiclient.errors import HttpError
 
-from cyra.mailbox.gmail import AccessLost, GmailMailbox
-from cyra.mailbox.parsing import clean_text, extract_body
+from quill.mailbox.gmail import AccessLost, GmailMailbox
+from quill.mailbox.parsing import clean_text, extract_body
 
 
 def part(mime_type, text):
@@ -132,7 +132,7 @@ def test_what_happens_in_gmail_itself_is_noticed():
     entries = [
         {"messagesAdded": [{"message": {"id": "s", "threadId": "t1", "labelIds": ["SENT"]}}]},
         {"messagesAdded": [{"message": {"id": "new", "labelIds": ["INBOX"]}}]},
-        moved("labelsRemoved", "new", "INBOX"),  # archived before Cyra ever saw it
+        moved("labelsRemoved", "new", "INBOX"),  # archived before Quill ever saw it
         moved("labelsRemoved", "archived", "INBOX"),
         moved("labelsAdded", "deleted", "TRASH"),
         moved("labelsAdded", "undone", "TRASH"),

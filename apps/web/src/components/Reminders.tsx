@@ -59,7 +59,7 @@ const Reminders = () => {
           onClick={() => void allow()}
           className="min-h-11 cursor-pointer text-mute underline underline-offset-4 hover:text-ink"
         >
-          Also show reminders as notifications while Cyra is open
+          Also show reminders as notifications while Quill is open
         </button>
       )}
     </section>

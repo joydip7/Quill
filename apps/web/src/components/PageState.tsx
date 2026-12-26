@@ -23,7 +23,7 @@ export const ConnectFirst = () => (
     <h1 className="text-4xl font-extrabold tracking-tight text-balance md:text-5xl">
       Connect your Gmail to begin
     </h1>
-    <p className="pb-2 text-lg text-soft">Cyra will sort your mail and find what needs you.</p>
+    <p className="pb-2 text-lg text-soft">Quill will sort your mail and find what needs you.</p>
     <Link href="/account" className={PRIMARY}>
       Go to Account
     </Link>

@@ -1,10 +1,10 @@
-# Cyra: build plan
+# Quill: build plan
 
-Cyra is built on top of [Project_Cyra](https://github.com/DhruvBarthwal/Project_Cyra) by Dhruv Barthwal. We keep that code as the starting point, repair it, and grow it into the product described in [requirement.md](requirement.md) and [design.md](design.md). Where this plan and those two documents differ, this plan wins.
+Quill is built on top of [Project_Cyra](https://github.com/DhruvBarthwal/Project_Cyra) by Dhruv Barthwal. We keep that code as the starting point, repair it, and grow it into the product described in [requirement.md](requirement.md) and [design.md](design.md). Where this plan and those two documents differ, this plan wins.
 
 Status: stages 1 to 4 are built (2026-12-26) and work with the demo inbox and a real Groq key. Google sign-in, a real Gmail account and Deepgram work for real; sending a real email is not yet tried. File names in the bug list refer to the original project.
 
-## What Cyra is
+## What Quill is
 
 An inbox assistant for people looking for jobs. It tells you what matters today, tracks every application from your email, writes replies and outreach, and never sends or deletes anything without your clear yes. You can talk to it or type.
 
@@ -62,16 +62,16 @@ One codebase with two backend processes, the API and a worker. This is simple to
 ```
 
 ```
-CYRA/
+Quill/
   apps/web/              from frontend/frontend
   apps/api/              from backend
-    cyra/routes/         HTTP endpoints
-    cyra/agent/          graph, tools, prompts
-    cyra/ai/             model wrapper, sorter, extractor, writer
-    cyra/mailbox/        interface, gmail, sample, parsing
-    cyra/services/       actions, jobs, follow-ups, stats
-    cyra/db/             models and migrations
-    cyra/worker.py
+    quill/routes/         HTTP endpoints
+    quill/agent/          graph, tools, prompts
+    quill/ai/             model wrapper, sorter, extractor, writer
+    quill/mailbox/        interface, gmail, sample, parsing
+    quill/services/       actions, jobs, follow-ups, stats
+    quill/db/             models and migrations
+    quill/worker.py
     tests/
 ```
 
@@ -95,7 +95,7 @@ CYRA/
 
 **We check the AI's output ourselves.** Reports conflict on how strictly Groq enforces a schema for this model, so every answer is validated, retried once, and then falls back to the rules.
 
-**Sync goes both ways.** What a person does in Gmail itself (reply, archive, delete, undo) is followed, so Cyra never says that someone waits for an answer they already have.
+**Sync goes both ways.** What a person does in Gmail itself (reply, archive, delete, undo) is followed, so Quill never says that someone waits for an answer they already have.
 
 **Sync in two steps.** First, check Gmail's change history regularly. Later, add Gmail push notifications, which must be renewed at least every 7 days, and keep the regular check as a backup.
 
@@ -103,17 +103,17 @@ CYRA/
 
 ### Two ways to connect a mailbox
 
-Google treats reading Gmail as restricted access. A public app that does this on a server needs Google's verification and an independent security assessment every year. Sending only (`gmail.send`) needs a lighter review and no assessment. So Cyra offers two ways in, behind the same mailbox interface.
+Google treats reading Gmail as restricted access. A public app that does this on a server needs Google's verification and an independent security assessment every year. Sending only (`gmail.send`) needs a lighter review and no assessment. So Quill offers two ways in, behind the same mailbox interface.
 
 | | Quick connect | Full Gmail |
 |---|---|---|
-| How | The user gets a private Cyra address and sets a Gmail filter that forwards mail to it | Google sign-in with `gmail.modify` |
+| How | The user gets a private Quill address and sets a Gmail filter that forwards mail to it | Google sign-in with `gmail.modify` |
 | Works with | Gmail, Outlook and most others | Gmail |
 | Can do | Sort, track jobs, brief, remind, warn about scams, write drafts | All of that, plus read the whole inbox, star, archive, undo and send |
 | Google's approval | None, because no Google API is used | Needed for the public. Up to 100 testers before that. |
 | Used for | Public launch | Private beta first, everyone later |
 
-Gmail checks a forwarding address by sending it a confirmation link. Cyra shows that link to the user during setup.
+Gmail checks a forwarding address by sending it a confirmation link. Quill shows that link to the user during setup.
 
 ### Safety for real users
 
@@ -127,16 +127,16 @@ Gmail checks a forwarding address by sending it a confirmation link. Cyra shows 
 
 ## Features
 
-### Core: the reasons to use Cyra
+### Core: the reasons to use Quill
 
 1. **Job tracker.** Every opportunity becomes a card with role, company, deadline, pay and skills. It moves through Found, Applied, Interview, Offer and Closed as emails arrive.
 2. **Today.** A morning briefing, spoken or by email: what is urgent, new jobs, deadlines, who is waiting for you.
 3. **Reminders.** Before a deadline, before an interview, and when a reply is due.
 4. **Job scam check.** Flags fees, lookalike addresses and pressure to pay, and says why.
-5. **Sorted inbox, with Teach Cyra.** Five categories with a reason. One correction is remembered for that sender.
-6. **Clear my inbox.** Built. Cyra goes through every email that needs you, by voice, one at a time: answer it, or say done, later, skip or delete. Nothing is sent or deleted without a yes.
+5. **Sorted inbox, with Teach Quill.** Five categories with a reason. One correction is remembered for that sender.
+6. **Clear my inbox.** Built. Quill goes through every email that needs you, by voice, one at a time: answer it, or say done, later, skip or delete. Nothing is sent or deleted without a yes.
 
-7. **Ask my inbox.** Built. "When is my interview?" "How much is my rent?" Cyra searches all your mail, old and new, answers in a sentence and shows the email it came from. Without an email behind it, there is no answer.
+7. **Ask my inbox.** Built. "When is my interview?" "How much is my rent?" Quill searches all your mail, old and new, answers in a sentence and shows the email it came from. Without an email behind it, there is no answer.
 
 ### Next: helps people get the job
 
@@ -159,9 +159,9 @@ Gmail checks a forwarding address by sending it a confirmation link. Cyra shows 
 
 | # | Stage | Done when |
 |---|---|---|
-| 1 | **Bring in and repair.** Built. | Cyra runs on this Mac with the sample inbox, real AI and browser voice. |
+| 1 | **Bring in and repair.** Built. | Quill runs on this Mac with the sample inbox, real AI and browser voice. |
 | 2 | **Real accounts.** Built, Google untested. Postgres, sign-in, Gmail connection, per-user data, approvals, limits, account deletion. | Two people sign in and see only their own mail. |
-| 3 | **Sorting and Today.** Built. Worker, sync, sorting, Teach Cyra, briefing. | New mail is sorted on its own, with accuracy measured on labelled samples. |
+| 3 | **Sorting and Today.** Built. Worker, sync, sorting, Teach Quill, briefing. | New mail is sorted on its own, with accuracy measured on labelled samples. |
 | 4 | **Job tracker.** Built. Cards, automatic updates, reminders, scam check. | A follow-up email moves the right card. |
 | 5 | **Private beta.** Deployment, landing page, privacy policy, monitoring. | 10 to 20 people you know use it for two weeks. |
 | 6 | **Public launch.** Quick connect, onboarding, demo without sign-in. | A stranger can start using it without help. |

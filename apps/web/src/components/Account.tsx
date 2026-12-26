@@ -16,19 +16,19 @@ import {
 
 const PART = "space-y-4 py-8"
 const NOT_REVOKED =
-  "Done here, but Google couldn't be told. Remove Cyra at myaccount.google.com/connections."
+  "Done here, but Google couldn't be told. Remove Quill at myaccount.google.com/connections."
 
 const GmailConsent = ({ again }: { again: boolean }) => (
   <div className="space-y-4">
     <h2 className="text-xl font-extrabold">{again ? "Connect your Gmail again" : "Connect your Gmail"}</h2>
     <ul className="list-disc space-y-2 pl-5 text-soft marker:text-glow">
-      <li>Cyra reads your inbox to sort it, find deadlines and track jobs.</li>
+      <li>Quill reads your inbox to sort it, find deadlines and track jobs.</li>
       <li>
         The text of your emails is sent to Groq or Cloudflare, the AI services that read them for
-        Cyra.
+        Quill.
       </li>
       <li>
-        Cyra saves the sender, the subject, a one-line summary and your chats. It never saves the
+        Quill saves the sender, the subject, a one-line summary and your chats. It never saves the
         full email.
       </li>
       <li>Nothing is sent or deleted unless you say yes.</li>
@@ -130,7 +130,7 @@ const Account = ({ problem }: { problem?: string }) => {
             <p className="text-soft">{user.email}</p>
             <AskFirst
               label="Disconnect Gmail"
-              question="Cyra will lose access and forget what it saved from your mail, including your job cards."
+              question="Quill will lose access and forget what it saved from your mail, including your job cards."
               busy={busy}
               onYes={() =>
                 void run(async () => {
@@ -150,7 +150,7 @@ const Account = ({ problem }: { problem?: string }) => {
         <label htmlFor="name" className="block text-xl font-extrabold">
           Your name
         </label>
-        <p className="text-soft">Cyra uses it to greet you and to sign your emails.</p>
+        <p className="text-soft">Quill uses it to greet you and to sign your emails.</p>
         <div className="flex gap-3">
           <input
             id="name"
@@ -173,7 +173,7 @@ const Account = ({ problem }: { problem?: string }) => {
         {!demo && (
           <AskFirst
             label="Delete my account"
-            question="This removes your account and everything Cyra saved, for good. Your Gmail itself is not touched."
+            question="This removes your account and everything Quill saved, for good. Your Gmail itself is not touched."
             busy={busy}
             onYes={() => void leave(deleteAccount)}
           />

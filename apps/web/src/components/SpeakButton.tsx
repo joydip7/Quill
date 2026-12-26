@@ -15,7 +15,7 @@ const SpeakButton = ({ text }: { text: string }) => {
 
   const toggle = async () => {
     if (speaking) return stopSpeaking()
-    if (voice && voice.phase !== "off") voice.session.stop() // or Cyra would answer itself
+    if (voice && voice.phase !== "off") voice.session.stop() // or Quill would answer itself
     setSpeaking(true)
     await speak(text)
     setSpeaking(false)

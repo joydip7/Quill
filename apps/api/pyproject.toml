@@ -9,8 +9,8 @@ line-length = 100
 select = ["E", "F", "I", "B", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
-"cyra/db/migrations/versions/*" = ["E501"]
+"quill/db/migrations/versions/*" = ["E501"]
 "evals/sorting.py" = ["E501"]
 
 [tool.ruff.format]
-exclude = ["cyra/mailbox/demo.py", "evals/sorting.py"]
+exclude = ["quill/mailbox/demo.py", "evals/sorting.py"]

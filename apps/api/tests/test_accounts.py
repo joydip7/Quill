@@ -6,10 +6,10 @@ from conftest import ORIGIN, Browser, FakeAI
 from fastapi.testclient import TestClient
 from sqlalchemy import select, text
 
-from cyra.db.base import Base, utcnow
-from cyra.db.models import Conversation, LoginSession, MailConnection, User
-from cyra.services.accounts import Accounts
-from cyra.services.usage import AIBudget
+from quill.db.base import Base, utcnow
+from quill.db.models import Conversation, LoginSession, MailConnection, User
+from quill.services.accounts import Accounts
+from quill.services.usage import AIBudget
 
 
 @pytest.fixture
@@ -108,9 +108,9 @@ def test_other_hosts_are_refused(app):
 
 
 def test_cookies_are_locked_down_online(make_app):
-    app = make_app(web_origin="https://cyra.example")
+    app = make_app(web_origin="https://quill.example")
     browser = Browser(app)
-    browser.http.headers["Origin"] = "https://cyra.example"
+    browser.http.headers["Origin"] = "https://quill.example"
     cookie = browser.http.post("/auth/demo", json={}).headers["set-cookie"].lower()
     assert "httponly" in cookie and "secure" in cookie and "samesite=lax" in cookie
 
@@ -272,7 +272,7 @@ def test_unknown_timezones_are_refused(app):
 def test_the_migrations_match_the_models(app):
     from alembic import command
 
-    from cyra.db.migrate import alembic_config, migrate
+    from quill.db.migrate import alembic_config, migrate
 
     context = app.state.context
     with context.db.engine.begin() as connection:

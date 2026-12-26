@@ -3,9 +3,9 @@ import type { ReactNode } from "react"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Cyra, the inbox you can talk to",
+  title: "Quill, the inbox you can talk to",
   description:
-    "Cyra reads your email aloud, sorts it, tracks your job applications and writes replies. Just talk.",
+    "Quill reads your email aloud, sorts it, tracks your job applications and writes replies. Just talk.",
 }
 
 export const viewport: Viewport = { themeColor: "#5c0a1f", viewportFit: "cover" }

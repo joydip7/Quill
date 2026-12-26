@@ -4,65 +4,65 @@ from zoneinfo import ZoneInfo
 import pytest
 from langchain_core.messages import AIMessage
 
-from cyra.agent.commands import simple_command
-from cyra.agent.tools import TOOLS
-from cyra.db.base import utcnow
-from cyra.mailbox.base import MailboxError
-from cyra.mailbox.demo import DemoMailbox
-from cyra.services.conversations import Conversations
+from quill.agent.commands import simple_command
+from quill.agent.tools import TOOLS
+from quill.db.base import utcnow
+from quill.mailbox.base import MailboxError
+from quill.mailbox.demo import DemoMailbox
+from quill.services.conversations import Conversations
 
 
-def ready_draft(cyra):
-    cyra.say("write an email about the internship")
-    return cyra.say("tara@studiofold.example")["draft"]
+def ready_draft(quill):
+    quill.say("write an email about the internship")
+    return quill.say("tara@studiofold.example")["draft"]
 
 
 # Sending
 
 
-def test_no_dont_send_it_does_not_send(cyra, inbox):
-    draft = ready_draft(cyra)
-    reply = cyra.say("No, don't send it")
+def test_no_dont_send_it_does_not_send(quill, inbox):
+    draft = ready_draft(quill)
+    reply = quill.say("No, don't send it")
     assert inbox.sent == []
     assert reply["draft"] == draft  # kept, to be changed
 
 
-def test_yes_sends_exactly_what_was_shown(cyra, inbox):
-    draft = ready_draft(cyra)
-    reply = cyra.say("yes")
+def test_yes_sends_exactly_what_was_shown(quill, inbox):
+    draft = ready_draft(quill)
+    reply = quill.say("yes")
     assert inbox.sent == [{key: draft[key] for key in ("to", "subject", "body")}]
     assert "no real email" in reply["response"]
 
 
-def test_an_unclear_reply_keeps_the_draft_unsent(cyra, inbox):
-    draft = ready_draft(cyra)
-    assert cyra.say("hmm is that ok to send?")["draft"] == draft
+def test_an_unclear_reply_keeps_the_draft_unsent(quill, inbox):
+    draft = ready_draft(quill)
+    assert quill.say("hmm is that ok to send?")["draft"] == draft
     assert inbox.sent == []
 
 
-def test_yes_without_a_recipient_does_not_send(cyra, inbox):
-    cyra.say("write an email about the internship")
-    cyra.say("yes")
+def test_yes_without_a_recipient_does_not_send(quill, inbox):
+    quill.say("write an email about the internship")
+    quill.say("yes")
     assert inbox.sent == []
 
 
-def test_send_button_works_once(cyra, inbox):
-    draft = ready_draft(cyra)
-    assert cyra.decide(draft["id"]).status_code == 200
-    assert cyra.decide(draft["id"]).status_code == 409
+def test_send_button_works_once(quill, inbox):
+    draft = ready_draft(quill)
+    assert quill.decide(draft["id"]).status_code == 200
+    assert quill.decide(draft["id"]).status_code == 409
     assert len(inbox.sent) == 1
 
 
-def test_an_approval_does_not_cover_a_changed_draft(cyra, inbox):
-    old = ready_draft(cyra)
-    cyra.say("dev@orbitpay.example")
-    assert cyra.decide(old["id"]).status_code == 409
+def test_an_approval_does_not_cover_a_changed_draft(quill, inbox):
+    old = ready_draft(quill)
+    quill.say("dev@orbitpay.example")
+    assert quill.decide(old["id"]).status_code == 409
     assert inbox.sent == []
 
 
-def test_cancel_button(cyra, inbox):
-    draft = ready_draft(cyra)
-    assert cyra.decide(draft["id"], "cancel").json()["draft"] is None
+def test_cancel_button(quill, inbox):
+    draft = ready_draft(quill)
+    assert quill.decide(draft["id"], "cancel").json()["draft"] is None
     assert inbox.sent == []
 
 
@@ -73,19 +73,19 @@ def test_the_model_has_no_way_to_send(smart, inbox, ai):
     assert inbox.sent == []
 
 
-def test_a_failed_send_keeps_the_draft(cyra, inbox, monkeypatch):
-    draft = ready_draft(cyra)
+def test_a_failed_send_keeps_the_draft(quill, inbox, monkeypatch):
+    draft = ready_draft(quill)
 
     def fail(*_):
         raise MailboxError("down")
 
     with monkeypatch.context() as patch:
         patch.setattr(DemoMailbox, "send", fail)
-        reply = cyra.say("yes")
+        reply = quill.say("yes")
     assert "can't tell if it was sent" in reply["response"]
     assert reply["draft"]["body"] == draft["body"]
-    assert cyra.decide(draft["id"]).status_code == 409  # the old approval is used up
-    cyra.say("yes")
+    assert quill.decide(draft["id"]).status_code == 409  # the old approval is used up
+    quill.say("yes")
     assert len(inbox.sent) == 1
 
 
@@ -99,30 +99,30 @@ def test_recipient_comes_from_the_users_words_not_the_models(smart, ai):
 # Reading
 
 
-def test_next_on_the_last_email_says_so(cyra):
-    cyra.say("read my mail")
+def test_next_on_the_last_email_says_so(quill):
+    quill.say("read my mail")
     for _ in range(9):
-        cyra.say("next")
-    assert cyra.say("next")["response"] == "There are no more emails."
+        quill.say("next")
+    assert quill.say("next")["response"] == "There are no more emails."
 
 
-def test_previous_on_the_first_email_says_so(cyra):
-    cyra.say("read my mail")
-    assert cyra.say("previous")["response"] == "This is the first email."
+def test_previous_on_the_first_email_says_so(quill):
+    quill.say("read my mail")
+    assert quill.say("previous")["response"] == "This is the first email."
 
 
-def test_empty_inbox(cyra, monkeypatch):
+def test_empty_inbox(quill, monkeypatch):
     monkeypatch.setattr(DemoMailbox, "list_inbox", lambda *_: [])
-    assert cyra.say("read my mail")["response"] == "Your inbox is empty."
+    assert quill.say("read my mail")["response"] == "Your inbox is empty."
 
 
-def test_emails_from_a_sender(cyra):
-    assert "Northwind" in cyra.say("read emails from Northwind")["response"]
-    assert cyra.say("read emails from Nobody")["response"] == "I found no emails from nobody."
+def test_emails_from_a_sender(quill):
+    assert "Northwind" in quill.say("read emails from Northwind")["response"]
+    assert quill.say("read emails from Nobody")["response"] == "I found no emails from nobody."
 
 
-def test_an_email_without_text_is_described(cyra):
-    assert "just an image" in cyra.say("read emails from bloom")["response"]
+def test_an_email_without_text_is_described(quill):
+    assert "just an image" in quill.say("read emails from bloom")["response"]
 
 
 # Actions
@@ -138,48 +138,48 @@ def test_star_stars_and_never_deletes(smart, inbox, ai):
     assert inbox.trashed == set()
 
 
-def test_delete_next_and_undo_keep_their_place(cyra, inbox):
-    cyra.say("read my mail")
-    cyra.say("next")
-    assert "to the trash?" in cyra.say("delete it")["response"]
+def test_delete_next_and_undo_keep_their_place(quill, inbox):
+    quill.say("read my mail")
+    quill.say("next")
+    assert "to the trash?" in quill.say("delete it")["response"]
     assert inbox.trashed == set()
-    cyra.say("yes")
+    quill.say("yes")
     assert inbox.trashed == {"d02"}
-    assert "Northwind" in cyra.say("next")["response"]
-    cyra.say("undo")
+    assert "Northwind" in quill.say("next")["response"]
+    quill.say("undo")
     assert inbox.trashed == set()
 
 
 @pytest.mark.parametrize("answer", ["no", "read my mail"])
-def test_delete_needs_a_yes(cyra, inbox, answer):
-    cyra.say("read my mail")
-    cyra.say("delete it")
-    cyra.say(answer)
-    cyra.say("yes")
+def test_delete_needs_a_yes(quill, inbox, answer):
+    quill.say("read my mail")
+    quill.say("delete it")
+    quill.say(answer)
+    quill.say("yes")
     assert inbox.trashed == set()
 
 
-def test_a_yes_to_deleting_never_sends_the_open_draft(cyra, inbox):
-    cyra.say("read my mail")
-    draft = ready_draft(cyra)
-    cyra.say("delete it")
-    reply = cyra.say("yes")
+def test_a_yes_to_deleting_never_sends_the_open_draft(quill, inbox):
+    quill.say("read my mail")
+    draft = ready_draft(quill)
+    quill.say("delete it")
+    reply = quill.say("yes")
     assert inbox.trashed == {"d01"} and inbox.sent == []
     assert reply["draft"] == draft
 
 
-def test_send_it_is_about_the_draft_not_the_delete(cyra, inbox):
-    cyra.say("read my mail")
-    draft = ready_draft(cyra)
-    cyra.say("delete it")
-    cyra.decide(draft["id"])
+def test_send_it_is_about_the_draft_not_the_delete(quill, inbox):
+    quill.say("read my mail")
+    draft = ready_draft(quill)
+    quill.say("delete it")
+    quill.decide(draft["id"])
     assert inbox.trashed == set() and len(inbox.sent) == 1
 
 
 @pytest.mark.parametrize("text", ["don't delete it", "please do not star this"])
-def test_basic_mode_respects_dont(cyra, inbox, text):
-    cyra.say("read my mail")
-    cyra.say(text)
+def test_basic_mode_respects_dont(quill, inbox, text):
+    quill.say("read my mail")
+    quill.say(text)
     assert not inbox.trashed and not inbox.starred
 
 
@@ -194,12 +194,12 @@ def test_the_model_sees_the_earlier_conversation(smart, ai):
     assert "read my mail" in shown and "A summary." in shown
 
 
-def test_conversations_are_separate_and_reset_clears_one(cyra, inbox):
-    draft = ready_draft(cyra)
-    assert cyra.say("yes", chat="another-person")["draft"] is None
+def test_conversations_are_separate_and_reset_clears_one(quill, inbox):
+    draft = ready_draft(quill)
+    assert quill.say("yes", chat="another-person")["draft"] is None
     assert inbox.sent == []
-    cyra.http.post("/reset", json={"conversation_id": "test-conversation"})
-    assert cyra.decide(draft["id"]).status_code == 409
+    quill.http.post("/reset", json={"conversation_id": "test-conversation"})
+    assert quill.decide(draft["id"]).status_code == 409
 
 
 def test_a_broken_tool_does_not_break_the_conversation(smart, ai):
@@ -208,24 +208,24 @@ def test_a_broken_tool_does_not_break_the_conversation(smart, ai):
     assert smart.say("read my mail")["response"] == "A summary."
 
 
-def test_a_conversation_survives_a_restart(cyra, inbox):
-    draft = ready_draft(cyra)
-    cyra.app.state.conversations = Conversations(cyra.app.state.context)
-    cyra.say("yes")
+def test_a_conversation_survives_a_restart(quill, inbox):
+    draft = ready_draft(quill)
+    quill.app.state.conversations = Conversations(quill.app.state.context)
+    quill.say("yes")
     assert inbox.sent[0]["body"] == draft["body"]
 
 
 # Settings
 
 
-def test_the_signature_uses_the_persons_name(cyra):
-    cyra.http.patch("/me", json={"name": "Asha"})
-    body = cyra.say("write an email about leave")["draft"]["body"]
+def test_the_signature_uses_the_persons_name(quill):
+    quill.http.patch("/me", json={"name": "Asha"})
+    body = quill.say("write an email about leave")["draft"]["body"]
     assert body.endswith("Asha")
 
 
-def test_voice_without_a_key_explains_itself(cyra):
-    reply = cyra.http.post("/speech/token")
+def test_voice_without_a_key_explains_itself(quill):
+    reply = quill.http.post("/speech/token")
     assert reply.status_code == 503
     assert "type instead" in reply.json()["detail"]
 
@@ -245,7 +245,7 @@ def tool_for(text, **state):
     ("text", "tool"),
     [
         ("Read my mail.", ("read_mail",)),
-        ("Hey Cyra, check my inbox please", ("read_mail",)),
+        ("Hey Quill, check my inbox please", ("read_mail",)),
         ("What's on today?", ("today",)),
         ("Next", ("navigate_email", "next")),
         ("read the previous email", ("navigate_email", "prev")),

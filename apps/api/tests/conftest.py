@@ -8,14 +8,14 @@ from fastapi.testclient import TestClient
 from langchain_core.messages import AIMessage
 from sqlalchemy import delete, select
 
-from cyra.ai.llm import AI, AIUnavailable, ShareUsed
-from cyra.config import Settings
-from cyra.db.base import Base, utcnow
-from cyra.db.models import DemoEmail, MailConnection
-from cyra.google import Google, GoogleError, Grant
-from cyra.mailbox.demo import DemoMailbox
-from cyra.main import create_app
-from cyra.worker import Worker
+from quill.ai.llm import AI, AIUnavailable, ShareUsed
+from quill.config import Settings
+from quill.db.base import Base, utcnow
+from quill.db.models import DemoEmail, MailConnection
+from quill.google import Google, GoogleError, Grant
+from quill.mailbox.demo import DemoMailbox
+from quill.main import create_app
+from quill.worker import Worker
 
 CHAT = "test-conversation"
 ORIGIN = "http://localhost:3000"
@@ -142,7 +142,7 @@ class Inbox:
 
 @pytest.fixture
 def make_app(tmp_path):
-    """Builds Cyra on an empty database. Set TEST_DATABASE_URL to test on Postgres."""
+    """Builds Quill on an empty database. Set TEST_DATABASE_URL to test on Postgres."""
     engines = []
 
     def make(ai=None, **settings):
@@ -192,7 +192,7 @@ def _demo(app, inbox):
 
 
 @pytest.fixture
-def cyra(make_app, inbox):
+def quill(make_app, inbox):
     """Someone trying the demo, in basic mode."""
     return _demo(make_app(), inbox)
 
@@ -252,8 +252,8 @@ class Mail:
 
 
 @pytest.fixture
-def mail(cyra):
-    return Mail(cyra)
+def mail(quill):
+    return Mail(quill)
 
 
 @pytest.fixture

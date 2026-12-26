@@ -2,9 +2,9 @@
 
 import pytest
 
-from cyra.agent.commands import is_goodbye, plain, simple_command
-from cyra.agent.drafting import quick_change, says_nothing_yet
-from cyra.agent.understanding import address_in, join_spelled, parse_decision
+from quill.agent.commands import is_goodbye, plain, simple_command
+from quill.agent.drafting import quick_change, says_nothing_yet
+from quill.agent.understanding import address_in, join_spelled, parse_decision
 
 BODY = "Hi Radeep,\n\nHow are you?\n\nBest regards,\nJoydip"
 DRAFT = {"id": "1", "to": "a@b.example", "subject": "Interview", "body": BODY}
@@ -156,7 +156,7 @@ def test_what_makes_no_sense_changes_nothing(asked, smart, ai):
     assert "didn't catch what to change" in reply["response"]
 
 
-def test_cyra_hearing_herself_is_never_a_yes(asked, smart, ai):
+def test_quill_hearing_herself_is_never_a_yes(asked, smart, ai):
     ai.written = [f"SUBJECT: Interview\nBODY:\n{BODY}"]
     said = smart.say("we have an interview")["response"].split()
     assert all(parse_decision(" ".join(said[-n:])) != "yes" for n in range(1, 8))
@@ -187,63 +187,63 @@ def edit(browser, draft, **values):
 
 
 @pytest.fixture
-def draft(cyra):
-    cyra.say("write an email about the internship")
-    return cyra.say("tara@studiofold.example")["draft"]
+def draft(quill):
+    quill.say("write an email about the internship")
+    return quill.say("tara@studiofold.example")["draft"]
 
 
-def test_what_is_typed_is_what_is_sent(cyra, draft, inbox):
-    reply = edit(cyra, draft, body="Hi Anu Deb", to="Anu@site.example").json()
+def test_what_is_typed_is_what_is_sent(quill, draft, inbox):
+    reply = edit(quill, draft, body="Hi Anu Deb", to="Anu@site.example").json()
     assert reply["response"] == "Saved. Shall I send it to Anu@site.example?"
-    assert cyra.decide(draft["id"]).status_code == 409  # approving the old text does nothing
+    assert quill.decide(draft["id"]).status_code == 409  # approving the old text does nothing
     assert inbox.sent == []
-    cyra.say("yes")
+    quill.say("yes")
     assert [(mail["to"], mail["body"]) for mail in inbox.sent] == [
         ("Anu@site.example", "Hi Anu Deb")
     ]
 
 
-def test_a_typed_change_can_be_taken_back(cyra, draft):
-    edit(cyra, draft, body="Oops")
-    assert cyra.say("undo")["draft"]["body"] == draft["body"]
+def test_a_typed_change_can_be_taken_back(quill, draft):
+    edit(quill, draft, body="Oops")
+    assert quill.say("undo")["draft"]["body"] == draft["body"]
 
 
-def test_an_old_or_wrong_edit_is_refused(cyra, draft):
-    assert edit(cyra, draft, to="not an address").status_code == 422
-    assert edit(cyra, draft, body="New").status_code == 200
-    assert edit(cyra, draft, body="Older").status_code == 409
+def test_an_old_or_wrong_edit_is_refused(quill, draft):
+    assert edit(quill, draft, to="not an address").status_code == 422
+    assert edit(quill, draft, body="New").status_code == 200
+    assert edit(quill, draft, body="Older").status_code == 409
 
 
-def test_a_draft_can_lose_its_address(cyra, draft, inbox):
-    assert edit(cyra, draft, to="").json()["response"] == "Saved. Who should I send it to?"
-    cyra.say("yes")
+def test_a_draft_can_lose_its_address(quill, draft, inbox):
+    assert edit(quill, draft, to="").json()["response"] == "Saved. Who should I send it to?"
+    quill.say("yes")
     assert inbox.sent == []
 
 
 # Finishing
 
 
-def test_goodbye_ends_the_conversation(cyra):
-    assert cyra.say("Fine. Stop.")["bye"]
-    assert not cyra.say("read my mail")["bye"]
+def test_goodbye_ends_the_conversation(quill):
+    assert quill.say("Fine. Stop.")["bye"]
+    assert not quill.say("read my mail")["bye"]
     assert not is_goodbye(plain("stop the emails from Kitchenly"))
 
 
 # Saying no
 
 
-def test_no_keeps_the_draft_so_it_can_be_changed(cyra, draft, inbox):
-    reply = cyra.say("no")
+def test_no_keeps_the_draft_so_it_can_be_changed(quill, draft, inbox):
+    reply = quill.say("no")
     assert reply["response"] == "Okay, not sent. What should I change?"
     assert reply["draft"] == draft
-    assert cyra.say("stop")["bye"]
-    assert cyra.say("read it again")["draft"] == draft
+    assert quill.say("stop")["bye"]
+    assert quill.say("read it again")["draft"] == draft
     assert inbox.sent == []
 
 
 @pytest.mark.parametrize("said", ["cancel", "discard it", "delete the draft", "throw it away"])
-def test_a_draft_can_be_thrown_away(cyra, draft, inbox, said):
-    assert cyra.say(said)["draft"] is None
+def test_a_draft_can_be_thrown_away(quill, draft, inbox, said):
+    assert quill.say(said)["draft"] is None
     assert inbox.sent == []
 
 
@@ -268,19 +268,19 @@ def test_other_things_do_not_start_an_email(said):
     assert reply is None or reply.tool_calls[0]["name"] != "write_email"
 
 
-def test_without_the_ai_the_users_words_are_the_email(cyra):
-    cyra.say("write an email to tom@site.example")
-    body = cyra.say("the call is on Monday")["draft"]["body"]
+def test_without_the_ai_the_users_words_are_the_email(quill):
+    quill.say("write an email to tom@site.example")
+    body = quill.say("the call is on Monday")["draft"]["body"]
     assert "he call is on Monday." in body and "should say" not in body
 
 
-def test_yes_to_an_unfinished_draft_asks_for_the_rest(cyra, inbox):
-    cyra.say("write an email to tom@site.example")
-    assert cyra.say("yes")["response"] == "What should it say?"
+def test_yes_to_an_unfinished_draft_asks_for_the_rest(quill, inbox):
+    quill.say("write an email to tom@site.example")
+    assert quill.say("yes")["response"] == "What should it say?"
     assert inbox.sent == []
 
 
-def test_a_pause_inside_an_address_does_not_lose_it(cyra):
-    first = cyra.say("Email to d e b. A n u 8 4.")
+def test_a_pause_inside_an_address_does_not_lose_it(quill):
+    first = quill.say("Email to d e b. A n u 8 4.")
     assert first["response"] == "Okay. What should it say?"
-    assert cyra.say("At the rate Gmail dot com.")["draft"]["to"] == "debanu84@gmail.com"
+    assert quill.say("At the rate Gmail dot com.")["draft"]["to"] == "debanu84@gmail.com"

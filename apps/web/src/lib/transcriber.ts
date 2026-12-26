@@ -1,6 +1,6 @@
 import { waitFor } from "@/lib/endpoint"
 
-const HINTS = ["Cyra", "Gmail", "at the rate", "dot com", "inbox", "draft"] // words it should expect
+const HINTS = ["Quill", "Gmail", "at the rate", "dot com", "inbox", "draft"] // words it should expect
 const URL =
   "wss://api.deepgram.com/v1/listen" +
   "?model=nova-3&language=en-IN&punctuate=true&numerals=true" +

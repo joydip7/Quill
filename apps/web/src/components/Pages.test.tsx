@@ -16,7 +16,7 @@ const user = { name: "Asha", email: "asha@site.example", timezone, mailbox: "gma
 const status = { google: true, ai: true, voice: false, user }
 const email = {
   id: "e1",
-  sender: "Quill HR <hr@quill.example>",
+  sender: "Fern HR <hr@fern.example>",
   subject: "You are selected",
   received_at: new Date().toISOString(),
   category: "job",
@@ -79,7 +79,7 @@ beforeEach(() => {
     "GET /api/emails?category=meeting": { emails: [], counts, waiting: 0 },
     "GET /api/emails/e1/text": {
       text: "Pay the joining fee.",
-      address: "hr@quill.example",
+      address: "hr@fern.example",
       starred: false,
     },
     "PATCH /api/emails/e1": email,
@@ -141,7 +141,7 @@ test("done can be undone", async () => {
   )
 })
 
-test("a reply is written by Cyra, and sent only by pressing Send", async () => {
+test("a reply is written by Quill, and sent only by pressing Send", async () => {
   replies["POST /api/emails/write"] = { subject: "Re: You are selected", body: "No, thank you." }
   replies["POST /api/emails/send"] = { status: "sent" }
   open(<InboxPage />)
@@ -151,9 +151,9 @@ test("a reply is written by Cyra, and sent only by pressing Send", async () => {
   expect(await screen.findByDisplayValue("No, thank you.")).toBeTruthy()
   expect(sent("POST").map(([url]) => url)).toEqual(["/api/emails/write"])
   fireEvent.click(screen.getByText("Send"))
-  expect(await screen.findByText("Sent to hr@quill.example")).toBeTruthy()
+  expect(await screen.findByText("Sent to hr@fern.example")).toBeTruthy()
   expect(sent("POST")[1][1]).toMatchObject({
-    to: "hr@quill.example",
+    to: "hr@fern.example",
     subject: "Re: You are selected",
     body: "No, thank you.",
     answers: "e1",
@@ -173,7 +173,7 @@ test("an email goes to the trash and Undo brings it back", async () => {
 
 test("search and the category buttons narrow the inbox", async () => {
   open(<InboxPage />)
-  fireEvent.change(await screen.findByLabelText("Search your mail"), { target: { value: "quill" } })
+  fireEvent.change(await screen.findByLabelText("Search your mail"), { target: { value: "fern" } })
   expect(screen.getByLabelText("Done: You are selected")).toBeTruthy()
   fireEvent.click(screen.getByText("Meetings", { selector: "button span" }))
   expect(await screen.findByText("No email matches that.")).toBeTruthy()

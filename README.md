@@ -1,7 +1,7 @@
-# CYRA 📩
+# Quill 📩
 ## A Voice-First AI Career & Autonomous Inbox Agent
 
-CYRA is an AI-powered, career-centric email agent designed to transform traditional inbox management into an intelligent decision engine. It helps students and professionals prioritize important emails, extract actionable career insights, automate repetitive inbox tasks, and optimize cold outreach — all through a voice-first interface.
+Quill is an AI-powered, career-centric email agent designed to transform traditional inbox management into an intelligent decision engine. It helps students and professionals prioritize important emails, extract actionable career insights, automate repetitive inbox tasks, and optimize cold outreach — all through a voice-first interface.
 
 ---
 
@@ -106,7 +106,7 @@ Text + Voice Output
 
 ## 🚦 Status
 
-Cyra is being built in stages. The [build plan](.docs/plan.md) lists them.
+Quill is being built in stages. The [build plan](.docs/plan.md) lists them.
 
 Stages 1 to 4 are built and run on your own computer:
 
@@ -118,7 +118,7 @@ Stages 1 to 4 are built and run on your own computer:
 - **Clear my inbox:** go through what needs you, one email at a time, by voice.
 - **Ask my inbox:** "When is my interview?" is answered from all your mail, with the email it came from.
 
-Not built yet: putting it online, reminders while Cyra is closed, a briefing by email, and follow-up drafts.
+Not built yet: putting it online, reminders while Quill is closed, a briefing by email, and follow-up drafts.
 
 ---
 
@@ -133,7 +133,7 @@ cd apps/api
 python3 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
 cp .env.example .env
-.venv/bin/uvicorn --factory cyra.main:create_app --port 8000
+.venv/bin/uvicorn --factory quill.main:create_app --port 8000
 ```
 
 Web app, in a second terminal:
@@ -144,9 +144,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000 and choose **Try the demo**. It needs no keys. Without a Groq key, Cyra sorts with simple rules and understands a few fixed commands. Keys go in `apps/api/.env`; restart the server after changing them.
+Open http://localhost:3000 and choose **Try the demo**. It needs no keys. Without a Groq key, Quill sorts with simple rules and understands a few fixed commands. Keys go in `apps/api/.env`; restart the server after changing them.
 
-Voice works in Chrome and Safari with the browser's own speech recognition. In Chrome, that sends your voice to Google. With a Deepgram key, Cyra uses Deepgram instead. Create that key with the **Member** role; with less, Deepgram refuses and Cyra goes back to the browser.
+Voice works in Chrome and Safari with the browser's own speech recognition. In Chrome, that sends your voice to Google. With a Deepgram key, Quill uses Deepgram instead. Create that key with the **Member** role; with less, Deepgram refuses and Quill goes back to the browser.
 
 Tests: `.venv/bin/pytest` in `apps/api`, and `npm test` in `apps/web`.
 
@@ -154,7 +154,7 @@ How well the sorting works: `.venv/bin/python -m evals.sorting --ai` in `apps/ap
 
 ### Free AI
 
-Cyra can run without paying for AI. It asks these in turn, and moves on when one reaches its limit:
+Quill can run without paying for AI. It asks these in turn, and moves on when one reaches its limit:
 
 1. **Groq**, three models with about 100 free requests a day each.
 2. **Cloudflare Workers AI**, about 220 sorted emails a day.
@@ -183,13 +183,13 @@ While the project is in testing, Google asks test users to connect again every 7
 
 ### On a server
 
-Use Postgres (`DATABASE_URL`), run `python -m cyra.db.migrate` before each start, and run the worker on its own with `python -m cyra.worker` and `RUN_WORKER=false` for the API. Set `API_URL` for the web app when you build it.
+Use Postgres (`DATABASE_URL`), run `python -m quill.db.migrate` before each start, and run the worker on its own with `python -m quill.worker` and `RUN_WORKER=false` for the API. Set `API_URL` for the web app when you build it.
 
 ---
 
 ## ⚠️ Usage Disclaimer
 
-CYRA is an AI-powered productivity assistant.  
+Quill is an AI-powered productivity assistant.  
 It does not replace professional communication judgment.  
 All automated actions can be confirmed or overridden by the user.
 

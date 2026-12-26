@@ -6,15 +6,15 @@ import pytest
 from conftest import Browser, FakeAI, Mail
 from sqlalchemy import delete, select
 
-from cyra.ai.llm import AIBusy
-from cyra.ai.reader import read_with_ai, read_with_rules
-from cyra.dates import find_when, parse_local, say_when
-from cyra.db.base import utcnow
-from cyra.db.models import MailConnection, SortedEmail, Usage
-from cyra.mailbox.base import Changes, Email, MailboxError
-from cyra.mailbox.demo import DemoMailbox
-from cyra.services.usage import SORTING
-from cyra.worker import Worker
+from quill.ai.llm import AIBusy
+from quill.ai.reader import read_with_ai, read_with_rules
+from quill.dates import find_when, parse_local, say_when
+from quill.db.base import utcnow
+from quill.db.models import MailConnection, SortedEmail, Usage
+from quill.mailbox.base import Changes, Email, MailboxError
+from quill.mailbox.demo import DemoMailbox
+from quill.services.usage import SORTING
+from quill.worker import Worker
 
 INDIA = ZoneInfo("Asia/Kolkata")
 SATURDAY = datetime(2026, 12, 26, 9, 0, tzinfo=INDIA)
@@ -276,8 +276,8 @@ def test_reading_one_kind_by_voice(mail):
 # Today
 
 
-def test_before_the_first_read_it_does_not_say_all_is_well(cyra):
-    today = cyra.get("/today")
+def test_before_the_first_read_it_does_not_say_all_is_well(quill):
+    today = quill.get("/today")
     assert today["starting"] and "reading your mail" in today["headline"]
 
 
